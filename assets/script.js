@@ -1,0 +1,2 @@
+function spy(){var d=document.documentElement,max=d.scrollHeight-innerHeight,cur='home';document.querySelectorAll('section[id]').forEach(function(s){if(s.getBoundingClientRect().top<=innerHeight*.4)cur=s.id});if(cur==='publications')cur='projects';if(max>0&&scrollY>=max-4)cur='contact';document.querySelectorAll('nav a').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+cur)});document.getElementById('bar').style.width=(max>0?scrollY/max*100:0)+'%'}
+addEventListener('scroll',spy,{passive:true});addEventListener('resize',spy);spy();
